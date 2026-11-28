@@ -1,5 +1,17 @@
-/.quarto/
-/.Rproj.user/
-/.ipynb_checkpoints/
+_book/
+.quarto/
+.Rhistory
+.Rproj.user/
+.venv/
+__pycache__/
 
+.env
+.env.*
+*.pem
+*.key
+_freeze/
+
+# Published HTML in docs must remain tracked
+
+/.quarto/
 **/*.quarto_ipynb

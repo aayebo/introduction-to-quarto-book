@@ -1,0 +1,285 @@
+# Publishing with GitHub Pages, Quarto Pub, and Cloudflare Pages
+
+## Learning objectives
+
+By the end of this chapter, you should be able to distinguish rendering from deployment, select a hosting provider, publish a static book, configure a deployment pipeline, diagnose broken links, and maintain a collection of independently versioned textbooks.
+
+## From manuscript to public resource
+
+A textbook is not published merely because it renders successfully on its author's computer. Rendering produces HTML, stylesheets, scripts, images, and search indexes. Deployment transfers those artifacts to a host that responds to readers' HTTP requests. DNS connects a human-readable hostname to that host. These are separate processes, and each can fail independently.
+
+Consider a biostatistics instructor who prepares a lesson about confidence intervals. R or Python executes on the author's machine during rendering. A student who opens the resulting HTML can read the results without installing either language. Browser-based JavaScript can respond to a slider after publication, but conventional Shiny requires a running application service. Do not assume that uploading an R script to a static host makes it executable.
+
+For a reproducible publication, record the source commit, Quarto version, package versions, build date, and public URL. An edition is an intellectual revision; a deployment is an operational event. One edition may have multiple deployments.
+
+## Preparing a static build
+
+Run the following commands from the directory containing the project configuration.
+
+```bash
+quarto check
+quarto render --to html
+```
+
+A book normally produces `_book`, while a website normally produces `_site`. Respect any custom `output-dir` in the configuration. Inspect the generated directory and confirm it contains `index.html` and all dependent files. Upload the contents of the output directory together, not only the landing page. Never confuse the editable source repository with the public artifact.
+
+Preview your project locally using `quarto preview`. Also test the rendered output through a local static web server. The latter resembles the actual deployment more closely; it exposes missing files and assumptions about the web root. For a book, for instance:
+
+```bash
+python -m http.server 8000 --directory _book
+```
+
+Open `http://localhost:8000/` in a browser. Test chapter navigation, equations, figures, relative downloads, search, and interactive components. Stop the server with Ctrl+C. This server is only for local development, not production hosting.
+
+## GitHub Pages
+
+GitHub Pages is a useful starting point when the source already resides in GitHub. A project site typically lives at `https://USERNAME.github.io/REPOSITORY/`. This prefix matters: an image referenced as `/images/plot.png` starts at the domain root, whereas a relative path is resolved from the current document. Prefer Quarto-managed or correctly relative references.
+
+### Publishing from a branch
+
+Use a dedicated source repository and verify that your local changes are committed, your remote is correct, and you have permission to publish. From the source branch, run:
+
+```bash
+git status
+git remote -v
+quarto publish gh-pages
+```
+
+Quarto can maintain a separate `gh-pages` output branch. Inspect the repository's Pages settings and deployment history if the site does not appear. A user or organization homepage may require selecting the branch manually. Keep the generated output out of the source branch when using this approach.
+
+An alternative is to configure the output directory as `docs`, commit the generated directory, and select the main branch and `/docs` in Pages settings. Ensure a `.nojekyll` marker is included in the published directory so that generated assets are not unnecessarily processed by Jekyll. Choose one deployment method rather than mixing them.
+
+### Continuous deployment
+
+The example portal contains a GitHub Actions workflow that installs Quarto, renders a static website, uploads the generated artifact, and deploys it with the Pages deployment action. Enable GitHub Actions as the Pages source in the repository settings before running it. The workflow uses limited permissions and deploys only on pushes to `main` or a manual dispatch. A computational book may also need R, Python, Jupyter, and project dependencies installed before rendering. Pin tool and dependency versions for a release build, and review updates periodically.
+
+## Quarto Pub and Posit Connect Cloud
+
+Quarto Pub has historically provided a straightforward public hosting workflow:
+
+```bash
+quarto publish quarto-pub
+```
+
+However, the official Quarto documentation now identifies Posit Connect Cloud as its replacement and recommends that new projects use the newer service. Existing users should review migration guidance and preserve their source project, public URLs, and publication records. On a supported Quarto version, the newer publishing target is:
+
+```bash
+quarto publish posit-connect-cloud
+```
+
+Authentication and eligibility are service-specific. Verify current account limits and visibility before proceeding. A publishing record such as `_publish.yml` identifies a destination; it is not a place to store passwords or API tokens. Do not publish sensitive student or patient information even when the source repository itself is private.
+
+## Cloudflare Pages
+
+Cloudflare Pages can serve a prebuilt Quarto site. Begin with a test deployment using its assigned `pages.dev` hostname. This separates hosting issues from DNS issues. For a simple manual deployment, create a Direct Upload project, render your book locally, then upload the rendered directory through the dashboard or Wrangler. With Node.js and npm installed, the CLI workflow is:
+
+```bash
+npx wrangler login
+npx wrangler pages project create
+npx wrangler pages deploy _book --project-name YOUR_PROJECT --branch main
+```
+
+Use the actual configured production branch. Replace `_book` with `_site` for the example portal. Do not include the source directory as the upload target. Cloudflare also offers Git-integrated projects, but a build environment must have Quarto and all required computational dependencies. Direct Upload with a separate CI build can simplify this problem. Direct Upload and Git integration are project-level choices; moving between them may require a new project.
+
+### Custom domains
+
+A domain is a durable reader-facing address independent of the underlying project. Add the hostname through the Pages project's custom domain controls before arranging the necessary DNS records. Apex domains and subdomains have different DNS requirements; consult the provider's instructions. Wait for certificate provisioning and verify HTTPS. Avoid removing a working hostname until its replacement is tested.
+
+## Designing a textbook collection
+
+A collection can have a landing page listing titles, descriptions, editions, and publication status. Three common architectures are independent sites linked by a catalog, one assembled static site containing subdirectories for each book, or an advanced reverse-proxy router. The first is simplest and isolates book releases. The second provides a unified URL structure but requires coordinated builds. The third allows independent builds behind one domain but introduces complexities involving redirects, asset paths, search, caching, and security.
+
+![Three stages of a publishing pipeline](../figures/ch15-pipeline.png){#fig-publishing-pipeline fig-alt="Source project, rendered files, and public web host connected in sequence."}
+
+For example, a portal may be hosted at `books.example.org` and link to independently published books on their own subdomains. The included practice portal uses two local sample book pages rather than fictional live destinations. Its catalog records a stable slug, title, edition, and status for each entry. Draft entries are explicitly labeled and are not presented as available books.
+
+### Safe URL migration
+
+When moving a book, preserve old URLs if possible. Cloudflare Pages supports a `_redirects` file in the deployed assets. An illustrative rule for an old landing page is:
+
+```text
+/old-catalog /catalog.html 302
+```
+
+Test temporary redirects first. Only select permanent redirects after confirming the new address and internal links. A redirect sends the reader to a new URL; it does not transparently proxy content. Avoid open redirects based on unvalidated query parameters. For an advanced router, restrict origins to explicitly approved hosts, handle location headers carefully, and test nested paths and trailing slashes. Do not proxy arbitrary user-supplied destinations.
+
+## Worked example: validating a catalog
+
+Suppose a publisher has four synthetic textbook records, two of which are ready for publication. Slugs must be unique and stable. A public catalog should not link to a draft. Validation before deployment reduces avoidable errors. The following examples read the same CSV supplied in `examples/ch15/portal/catalog.csv`. Run from that directory.
+
+### R implementation
+
+```r
+catalog <- read.csv('catalog.csv', stringsAsFactors = FALSE)
+stopifnot(!anyDuplicated(catalog$slug))
+stopifnot(all(grepl('^[a-z0-9]+(-[a-z0-9]+)*$', catalog$slug)))
+stopifnot(all(catalog$status %in% c('published', 'draft')))
+ready <- subset(catalog, status == 'published')
+stopifnot(all(file.exists(ready$path)))
+print(ready[, c('title', 'edition')])
+```
+
+### Python implementation
+
+```python
+import csv
+import re
+from pathlib import Path
+
+with open('catalog.csv', encoding='utf-8', newline='') as f:
+    catalog = list(csv.DictReader(f))
+slugs = [row['slug'] for row in catalog]
+assert len(slugs) == len(set(slugs))
+assert all(re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', s) for s in slugs)
+assert all(row['status'] in {'published', 'draft'} for row in catalog)
+ready = [row for row in catalog if row['status'] == 'published']
+assert all(Path(row['path']).is_file() for row in ready)
+print([(row['title'], row['edition']) for row in ready])
+```
+
+Both scripts verify source paths, not the availability of a deployed website. The expected result is two publishable entries. An additional build check should confirm that the rendered HTML files exist. In production, validate also that links do not expose unpublished resources. Merely labeling a source document as draft does not ensure it stays private; keep restricted material outside the published build.
+
+## Deployment troubleshooting
+
+A failed build has no new artifact to deploy. Read the first meaningful error in the build log and reproduce it locally. A successful build followed by a 404 suggests an incorrect output folder, path prefix, or host configuration. A page that loads without styles often references missing assets or the wrong absolute path. A domain error may reflect DNS or certificate provisioning rather than Quarto. A stale page may indicate a different branch or cached version. Record the failing URL, expected behavior, source revision, and build identifier before changing settings.
+
+Use a private browsing window and a mobile device to test as a reader. For command-line diagnostics, `curl -I URL` provides HTTP headers, while `curl -IL URL` follows redirects. Some hosts treat HEAD differently from GET, so confirm with a normal browser request. Do not interpret HTTP 200 alone as proof that the correct book was served; verify its title and edition.
+
+## Guided practice
+
+1. Render the example portal locally, identify the output folder, and open it through a local HTTP server. Inspect the two sample book pages.
+2. Introduce a duplicate slug in the catalog, run the Python validation script, and explain the failure. Restore the original catalog and rerun the check.
+3. Sketch a URL architecture for three textbooks with independent release schedules. Explain why linked subdomains might be easier to maintain than a reverse proxy.
+4. Create a deployment checklist for a biostatistics teaching website containing figures, a downloadable synthetic CSV, and an Observable JavaScript activity. Distinguish build checks from reader-facing checks.
+
+## Extended deployment laboratory: independent books and a shared portal
+
+A publisher maintains Book 1, Book 2 and Book 3. Book 1 has a reviewed edition, Book 2 is undergoing corrections and Book 3 is not ready for release. The portal is a discovery layer rather than the authoritative source of any book. Its catalog identifies stable slugs and reviewed destinations. A reader should never be directed to an unpublished draft simply because its source exists. A private source repository does not guarantee a private deployed artifact.
+
+| Resource | Repository | Illustrative public address |
+|---|---|---|
+| Portal | publishing-hub | `https://books.example.org/` |
+| Book 1 | book-1 | `https://book-1.example.org/` |
+| Book 2 | book-2 | `https://book-2.example.org/` |
+| Book 3 | book-3 | Not published |
+
+These are reserved illustrative addresses, not functioning deployments. The simplest architecture links to independent origins. A directory architecture instead assembles complete rendered outputs under `book-1/` and `book-2/`. A reverse proxy is justified only if a shared hostname and path structure are necessary. It adds operational responsibilities that cannot be solved by editing the catalog alone.
+
+### Build once, review, then promote
+
+Treat the output directory as an immutable release artifact. Record the commit and dependency versions before rendering. A preview deployment should contain the same files intended for production. If production is rebuilt independently, record that distinction and compare the outputs. A timestamp or generated search index may vary even when the source is identical; a hash difference identifies changed bytes, not necessarily a mathematical error. Conversely, identical hashes establish byte identity, not scientific validity.
+
+A release coordinator first confirms the intended branch and working directory. Next, the coordinator runs numerical tests, renders the HTML book, and inspects the generated index, chapter files, figures, stylesheets and search assets. The coordinator then uploads the complete artifact to a preview destination, checks it as an unauthenticated reader, and records the approval. Only after approval should the production destination be updated. Preserve the previous artifact until the new release has passed its reader-facing tests.
+
+For computational books, install the required R and Python environments before rendering. Do not assume that a host's default build image includes Quarto. An explicit CI build can produce the static artifact and upload it separately. Keep deployment credentials in the provider's secret store and give the deployment job only the permissions it needs. A pull request from an untrusted contributor should not receive production credentials. Separate validation jobs from deployment jobs and require an approved branch or environment for publication.
+
+### Investigating URL resolution
+
+A relative URL is interpreted against the document's base URL. Consider a chapter at `https://books.example.org/book-1/chapter-2.html`. The reference `figures/curve.png` resolves under `book-1/`; `/figures/curve.png` resolves at the hostname root. A reference beginning with `../` moves up one directory. The distinction is not a property of R, Python or Quarto; it follows browser URL resolution rules.
+
+```python
+from urllib.parse import urljoin
+base = 'https://books.example.org/book-1/chapter-2.html'
+for ref in ['figures/curve.png', '/figures/curve.png', '../catalog.html']:
+    print(urljoin(base, ref))
+```
+
+A directory landing page at `/book-1/` and a path at `/book-1` also resolve relative links differently. Redirect the latter to the canonical directory form when the hosting architecture requires it. Test query strings and nested chapter paths. A proxy must preserve the intended public prefix for same-book redirects without rewriting unrelated external links. Reject unknown slugs and restrict upstream destinations to explicitly approved HTTPS origins. Never derive a destination from arbitrary reader input. Avoid forwarding private cookies or authorization headers to unrelated origins. A public static book router should not become a general-purpose network proxy.
+
+### Local artifact validation
+
+The companion `examples/ch15/deployment-lab/check.py` creates a miniature static site in a temporary directory. Its first version contains a stylesheet referenced by a relative URL. The script parses HTML href and src attributes and verifies local file existence. It then changes the reference to a root-relative path, reproducing a broken asset under a book prefix. Finally it restores the original bytes and verifies the original hash manifest. Run it with Python 3; no hosting account is required.
+
+This is deliberately a limited source-independent artifact check. It does not execute JavaScript, parse CSS imports, validate fragment identifiers or test remote services. A complete release review must use a browser and inspect network requests. In particular, a host may return a branded error page with status 200. Verify the expected title, edition and content as well as the response code. Check keyboard navigation, narrow-screen layouts, mathematical rendering, downloadable files and the behavior of interactive lessons. Record failures with the exact URL and source revision.
+
+### DNS, HTTPS and rollback
+
+Test the provider-assigned hostname before adding a custom domain. If the default address fails, changing DNS cannot repair a missing artifact. If it works but the custom address fails, inspect the domain association, DNS records and certificate status. A DNS lookup only establishes name resolution; it does not establish correct content delivery. Avoid replacing existing DNS records without understanding their purpose, especially records used by email or other services. Use a separate test hostname for experiments.
+
+Suppose Book 1 edition 1.1 introduces a broken search index. Stop promoting the release, record the failing behavior and restore the previous reviewed artifact through the provider's supported rollback mechanism or redeploy it. Confirm the public edition and search behavior after rollback. Then correct the source in a new revision, rerun tests and publish a reviewed correction. Do not silently move a historical release tag to a different commit. Keep a release record linking source revision, artifact manifest, public address and approval evidence. A rollback of the website does not undo a source commit; the two histories must be reconciled explicitly.
+
+### Extended guided practice
+
+1. Compare linked origins, assembled directories and proxy routing for three independent books.
+2. Resolve the three URL references in the Python example by hand.
+3. Explain the difference between `/book-1` and `/book-1/` for a relative image.
+4. Run the artifact laboratory and explain each assertion.
+5. Explain why a matching hash cannot establish mathematical correctness.
+6. Design a preview acceptance test for a downloadable dataset and an interactive graph.
+7. Explain why a draft label is not an access control mechanism.
+8. Distinguish DNS resolution, HTTPS certificate provisioning and artifact delivery.
+9. Design a rollback record for a failed search index.
+10. Explain why validation and deployment jobs should have different permissions.
+
+### Extended project: reviewed multi-book publication
+
+Prepare a local portal for Book 1 and Book 2, with Book 3 listed as draft but excluded from the published artifacts. Use generic names and synthetic content. Produce a complete rendered directory for each published book, or clearly document any unavailable renderer. Validate local assets and record a hash manifest. Introduce one broken relative path in a disposable copy, diagnose it, and restore the reviewed version. Submit an architecture rationale, preview checklist, release record and rollback evidence. Actual public deployment is optional and requires authorization.
+
+| Criterion | Points |
+|---|---:|
+| Catalog and independent book architecture | 6 |
+| Reproducible build and artifact manifest | 6 |
+| URL and asset diagnosis | 7 |
+| Preview review and rollback evidence | 6 |
+| Privacy, permissions and limitations | 5 |
+| Total | 30 |
+
+## Chapter summary
+
+Static publishing separates computation from delivery. A reliable workflow has a source repository, a reproducible build process, an artifact directory, a deployment record, and a verification step. Begin with the provider's default URL before connecting a custom domain. Prefer simple, independent book deployments unless a shared URL structure is a genuine requirement. Review permissions and data privacy before every public release.
+
+## Review exercises
+
+1. Distinguish rendering from deployment.
+2. Explain why static hosting cannot normally execute an R Shiny server.
+3. Name the default output directories for websites and books.
+4. Explain why uploading only index.html is insufficient.
+5. What purpose does gh-pages serve?
+6. Explain the risk of root-relative links on GitHub project sites.
+7. What is the recommended successor to Quarto Pub for new projects?
+8. Distinguish Direct Upload and Git-integrated deployment.
+9. Why should a default provider hostname be tested before custom DNS?
+10. Explain the difference between a redirect and a reverse proxy.
+11. Why should a draft book not be part of the public artifact?
+12. What does unique slug validation accomplish?
+13. Explain why HTTP 200 alone is insufficient for release verification.
+14. Identify two secrets that must not appear in a repository.
+15. Describe a rollback strategy for a broken chapter release.
+16. Explain how a release tag and deployment record complement each other.
+
+## Applied project
+
+Build a small academic publishing portal for two independently maintained learning resources. Create a catalog and two accessible sample pages. Validate unique slugs and page paths using R or Python. Render the portal and test it locally. Prepare a GitHub Pages or Cloudflare Pages deployment plan; actual public deployment is optional and requires permission. Submit the source, validation output, screenshots of local tests, and a release checklist. Use synthetic or openly licensed content only.
+
+| Criterion | Points |
+|---|---:|
+| Information architecture and navigation | 5 |
+| Reproducible source and build configuration | 5 |
+| Catalog validation and link testing | 5 |
+| Deployment and rollback plan | 5 |
+| Accessibility, privacy and documentation | 5 |
+| Total | 25 |
+
+## Further reading
+
+- [Quarto: GitHub Pages](https://quarto.org/docs/publishing/github-pages.html)
+- [Quarto: Quarto Pub and migration notice](https://quarto.org/docs/publishing/quarto-pub.html)
+- [Quarto: publishing options](https://quarto.org/docs/publishing/)
+- [Cloudflare: Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/)
+- [Cloudflare: custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/)
+- [Cloudflare: continuous integration](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/)
+
+Hosting guidance reviewed November 2026; consult current provider documentation before deployment.
+
+
+## Supplemental assessment
+
+1. **Conceptual (4 points).** Explain why a successful local render does not prove a successful deployment.
+2. **Technical (8 points).** Resolve figures/a.png and /figures/a.png relative to https://books.example.org/book-1/chapter.html.
+3. **Applied (8 points).** Design a preview and rollback procedure for Book 1 and Book 2.
+
+See the student assessment packet in the source package for submission guidance and any required datasets.
+
+## Looking ahead
+
+Integrate the publishing workflow into the capstone projects in Chapter 16.

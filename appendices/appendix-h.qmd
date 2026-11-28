@@ -1,0 +1,134 @@
+# Publishing Checklists and Supplementary Resources
+
+A reproducible publication is more than a document that renders successfully. It must communicate accurate results, preserve the provenance of those results, and remain usable in the formats and environments in which readers encounter it. This appendix provides a release procedure for research reports, teaching materials, and computational books. Use the companion checklist as a record of evidence, not merely as a list of boxes to tick.
+
+## H.1 Establish the release scope
+
+Before editing, identify the intended audience, publication formats, release identifier, responsible reviewers, and source commit. Decide which files are public and which must remain private. A student edition may exclude solutions; a research supplement may exclude restricted patient records. Record exclusions explicitly rather than assuming that a hidden code cell protects its contents.
+
+A release candidate is a specific snapshot. If a substantive correction changes a result, rerun affected computations and renew the corresponding review. A successful review of an earlier commit does not certify a later one.
+
+## H.2 Editorial and mathematical review
+
+Read the manuscript in order and compare learning objectives with exercises and solutions. Define notation at first use, state domains and assumptions, distinguish exact values from rounded approximations, and use consistent units. Check every numbered equation, theorem, figure and table reference. In an applied example, explain what the mathematical answer means in context.
+
+For example, consider the illustrative concentration model $C(t)=80e^{-0.2t}$, with time in hours. The decay constant has units of inverse hours. Solving $C(t)=40$ gives $t=\log(2)/0.2\approx3.466$ hours. A reported half-life of 5 hours would be inconsistent with the model even if the code rendered correctly. Verify the formula, units, numerical output and accompanying interpretation independently.
+
+## H.3 Statistical review
+
+Identify the observational unit, sampling or assignment mechanism, analysis population, missing observations, and estimand. Verify denominators, group labels, test direction, confidence levels and assumptions. Report effect sizes and uncertainty, not just significance decisions. Distinguish associations from causal effects and synthetic examples from empirical evidence.
+
+The companion clinic example contains five fictional waiting times: 10, 12, 15, 18 and 25 minutes. Their mean is 16 minutes and median is 15 minutes. The sample standard deviation is $\sqrt{34.5}\approx5.874$. A population standard deviation uses a different denominator. If a manuscript reports the population calculation as a sample standard deviation, the error must be corrected in the text, code and any derived interval.
+
+## H.4 Computational reproducibility
+
+Record the versions of Quarto, R, Python and relevant packages. Use relative paths and explicit imports. Store public input data or document an authorized retrieval procedure. Set seeds for stochastic examples and document the random number generator; identical seeds across different languages do not imply identical random sequences. Run code from a clean session rather than relying on interactive workspace objects.
+
+```bash
+quarto check
+Rscript -e 'sessionInfo()'
+python --version
+python -m pip freeze
+```
+
+A dependency listing is evidence of an environment, not a guarantee that it can be recreated on every operating system. Where practical, maintain a project-specific environment and test installation on a clean machine. Review frozen outputs and caches when source data change.
+
+## H.5 Figures and tables
+
+Check axes, units, legends, scales, captions, uncertainty intervals and source attribution. Use readable labels and sufficient contrast; avoid relying solely on color. Prefer vector graphics for mathematical line drawings when supported and suitable high-resolution raster files for photographs. Inspect at the actual publication size rather than only at full-screen zoom. For a textbook series, use a consistent palette, white figure backgrounds and uncluttered layouts.
+
+Tables should distinguish missing values from zeros, preserve meaningful precision, and identify denominators. Avoid duplicating a complete table in prose; explain its most important findings instead. Verify that a figure and its corresponding table use the same analysis population.
+
+## H.6 Accessibility and academic integrity
+
+Provide informative alternative text for meaningful images, descriptive link text, logical heading hierarchy and table headers. Test keyboard navigation and zoom in HTML. Supply a textual explanation of essential mathematical or interactive results. Accessibility cannot be certified by an automated checker alone; manually inspect representative pages and assistive-technology behavior.
+
+Check permissions for reused figures, datasets and excerpts. Cite original sources, verify bibliographic metadata and distinguish quotations from paraphrases. Follow the relevant publisher or institution's disclosure policy for computational and AI-assisted work. Do not imply that a citation grants permission to reproduce a copyrighted figure.
+
+## H.7 Research data and privacy
+
+Use synthetic or properly authorized public data for examples. Do not commit identifiable clinical records, student grades, credentials or private correspondence. Review notebooks, generated HTML, embedded downloads, logs, and Git history as well as visible manuscript text. Removing a file in a new commit does not remove it from prior commits. If a credential is exposed, revoke or rotate it and follow institutional incident procedures.
+
+For restricted studies, publish a data dictionary, access procedure and synthetic demonstration when appropriate. Document which analyses cannot be independently reproduced without authorized access. Do not claim that de-identification alone eliminates all disclosure risks.
+
+## H.8 Format-specific acceptance tests
+
+Render each intended format separately from the project root.
+
+```bash
+quarto render --to html
+quarto render --to pdf
+quarto render --to docx
+quarto render --to epub
+```
+
+HTML: inspect navigation, search, equations, links, responsive layout, interactive controls and browser console errors. PDF: inspect page breaks, fonts, equation alignment, clipping, table widths, bookmarks and figure resolution. Word: inspect editable equations, heading styles, captions and pagination in the target application. EPUB: inspect the table of contents, reflow, mathematical rendering and images in representative readers. Interactive features may require static alternatives in non-HTML formats.
+
+Do not assume that rendering one format validates the others. Record the exact output and environment reviewed. If a format is not planned, record it as not applicable with a reason.
+
+## H.9 Deployment and release
+
+Confirm that the build uses the intended source commit and that the hosting output directory contains the rendered entry page. Test the direct book URL before testing a central portal. For a prefixed book route, test nested chapter URLs, assets, search and redirects. Inspect HTTP status and content type; a successful status alone does not establish that the correct page was served.
+
+```bash
+ git status -sb
+ git rev-parse HEAD
+ git diff --check
+```
+
+After approval, create a release tag using your chosen version convention and archive the corresponding source and reviewed outputs. Record the deployment URL, date, commit, known limitations and rollback procedure. Never publish a draft merely because the build succeeded.
+
+## H.10 Maintenance and correction policy
+
+Provide a way for readers to report errors. Classify reports as typographical, computational, conceptual, accessibility or infrastructure issues. Prioritize incorrect results and privacy incidents. Record the affected edition, correction, verification and release date in a changelog. Preserve prior editions when permitted and clearly identify superseded versions.
+
+## H.11 Release readiness assessment
+
+Use the companion CSV checklist with statuses `PASS`, `FAIL`, `PENDING` and `NA`. Every pass requires evidence; every NA requires a rationale. A failed or pending critical item blocks release. Noncritical outstanding items require explicit reviewer disposition before release. A high completion percentage is not a substitute for resolving critical defects.
+
+The companion Python checker validates the checklist structure and reports unresolved items. It does not render Quarto, verify evidence independently or certify a publication. Human review remains essential.
+
+## H.12 Supplementary resources
+
+| Resource | Purpose |
+|---|---|
+| [Quarto documentation](https://quarto.org/docs/) | Authoring, formats and publishing |
+| [Pandoc manual](https://pandoc.org/MANUAL.html) | Conversion and markup reference |
+| [R Project](https://www.r-project.org/) | R software and documentation |
+| [Python documentation](https://docs.python.org/3/) | Python language reference |
+| [Jupyter documentation](https://docs.jupyter.org/) | Computational notebooks |
+| [Git documentation](https://git-scm.com/doc) | Version control |
+| [GitHub documentation](https://docs.github.com/) | Collaboration and deployment |
+| [Cloudflare Pages documentation](https://developers.cloudflare.com/pages/) | Static hosting and routing |
+| [W3C accessibility guidance](https://www.w3.org/WAI/) | Accessibility principles and testing |
+| [EQUATOR Network](https://www.equator-network.org/) | Research reporting guidelines |
+
+Select reporting guidelines appropriate to the study design, such as CONSORT for randomized trials or PRISMA for systematic reviews. Consult the current guideline and target journal rather than treating this appendix as a substitute.
+
+## H.13 Guided practice
+
+1. Identify three independent checks of the exponential half-life example.
+2. Explain why the sample and population standard deviations differ.
+3. Describe why a successful HTML render cannot certify a PDF.
+4. Explain why `echo: false` does not protect confidential data.
+5. Identify the evidence needed to approve a GitHub deployment.
+6. Describe how to test a textbook portal's nested routes.
+7. Explain why a checklist with 95% completion may still block release.
+8. Describe the appropriate response to an accidentally committed credential.
+9. Identify a suitable static alternative to an interactive slider.
+10. Explain how to document a correction to a published confidence interval.
+
+## H.14 Applied project: publication readiness audit
+
+Choose a chapter or research report. Establish a release identifier, verify one mathematical result independently, reproduce a computational example, inspect all intended formats, and complete the companion checklist. If deployment is in scope, record direct and portal URL tests. Submit the checklist, evidence log and a short release recommendation. Do not mark an unavailable test as passed.
+
+| Criterion | Points |
+|---|---:|
+| Editorial and mathematical review | 5 |
+| Computational verification and provenance | 5 |
+| Accessibility, rights and privacy | 5 |
+| Format and deployment evidence | 5 |
+| Accurate release decision and documentation | 5 |
+| Total | 25 |
+
+The goal is a defensible decision, not necessarily a release approval. A well-documented decision to defer publication can earn full credit.

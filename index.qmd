@@ -1,15 +1,30 @@
-# Welcome {.unnumbered}
+# Preface {.unnumbered}
 
-Welcome to *Introduction to Quarto*, a practical guide to creating reproducible documents, websites, and books.
+Reproducible publishing connects the evidence behind a scholarly claim with the document that communicates it. This book introduces Quarto as a practical environment for making that connection explicit, whether the final product is a research report, a classroom presentation, an interactive lesson, or an online textbook.
 
-This starter edition demonstrates the publishing foundation. It is not the complete manuscript.
+## Who should read this book?
 
-## What you will learn
+The intended readers are university students, educators, researchers and authors who want to combine narrative, mathematics and computation. No previous experience with Quarto is assumed. Familiarity with elementary statistics and algebra is helpful for the examples; introductory R and Python guides are provided in Appendices A and B.
 
-- Organize a Quarto project.
-- Write text, equations, and code examples.
-- Render and publish an HTML book.
+## How to use this book
 
-::: {.callout-note}
-This initial edition displays code without executing it. You do not need R or Python to render these sample chapters.
-:::
+The five parts progress from structured documents to computational reports, scholarly communication, educational publications and professional publishing infrastructure. Readers new to Quarto should begin with Chapters 1–3. Readers interested in research reports can then concentrate on Chapters 4–8; educators can follow Chapters 9–13; authors preparing a public release should study Chapters 14–16. The six capstones in Chapter 16 integrate these pathways.
+
+R and Python implementations are presented sequentially. Unless an activity explicitly requires independent verification in both languages, choose the language appropriate to your project. Displayed code is instructional; executable examples are supplied separately in the source package. Run examples from the directory specified in their instructions and install their documented dependencies.
+
+## Learning and assessment
+
+Each main chapter includes objectives, explanations, practice and an applied project. Supplemental assessments provide additional conceptual, technical and applied tasks. The interactive laboratory supports experimentation in a browser; its static worksheet provides a noninteractive alternative. Instructors can obtain the separate assessment manual and solutions from the instructor resource package. These materials should not be included in a public student release.
+
+## Data, evidence and publication
+
+Health-science examples use synthetic data unless explicitly stated otherwise. They illustrate methods, not evidence about actual clinical effectiveness. Generic titles such as Book 1 and Book 2 represent independent publications. A successful computation or render does not establish scientific validity, accessibility or publication readiness. Review the release checklist in Appendix H before distributing a project.
+
+## About this edition
+
+This is a consolidated manuscript prepared for technical review. The source package includes examples, datasets and verification scripts. Full rendering and deployment acceptance must be completed before treating it as a reviewed publication.
+
+
+## Companion starter files
+
+[Download the introductory companion starter archive](companion-starters.zip). Extract it outside the textbook project and preserve the folder structure. This initial public archive covers selected examples from Chapters 1–3; other companion projects referenced in the text are not yet distributed in the public edition.

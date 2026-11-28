@@ -1,21 +1,72 @@
 project:
   type: book
   output-dir: docs
+  resources:
+  - interactive/index.html
+  - interactive/models.js
+  - interactive/worksheet.html
+  - student-resources/assessment-packet.md
+  - student-resources/waits.csv
+  - student-resources/trial.csv
+  - companion-starters.zip
+  - data/**
+  - .nojekyll
 book:
-  title: "Introduction to Quarto"
-  subtitle: "A Practical Guide to Reproducible Publishing"
-  author: "Abraham Ayebo, PhD"
+  title: Introduction to Quarto
+  subtitle: A Practical Guide to Reproducible Research, Teaching, and Scientific Publishing
+    Using R and Python
+  author: Abraham Ayebo, PhD
   chapters:
-    - index.qmd
-    - 01-getting-started.qmd
-    - 02-writing-content.qmd
+  - index.qmd
+  - part: Foundations of Quarto
+    chapters:
+    - chapters/ch01.qmd
+    - chapters/ch02.qmd
+    - chapters/ch03.qmd
+  - part: Computational Documents
+    chapters:
+    - chapters/ch04.qmd
+    - chapters/ch05.qmd
+    - chapters/ch06.qmd
+  - part: Academic and Scientific Publishing
+    chapters:
+    - chapters/ch07.qmd
+    - chapters/ch08.qmd
+    - chapters/ch09.qmd
+  - part: Books, Websites, and Teaching Materials
+    chapters:
+    - chapters/ch10.qmd
+    - chapters/ch11.qmd
+    - chapters/ch12.qmd
+  - part: Advanced Quarto and Online Publishing
+    chapters:
+    - chapters/ch13.qmd
+    - chapters/ch14.qmd
+    - chapters/ch15.qmd
+    - chapters/ch16.qmd
+  - glossary.qmd
+  - references.qmd
+  appendices:
+  - appendices/appendix-a.qmd
+  - appendices/appendix-b.qmd
+  - appendices/appendix-c.qmd
+  - appendices/appendix-d.qmd
+  - appendices/appendix-e.qmd
+  - appendices/appendix-f.qmd
+  - appendices/appendix-g.qmd
+  - appendices/appendix-h.qmd
+bibliography: references.bib
 format:
   html:
-    theme: cosmo
+    theme:
+    - cosmo
+    - styles.scss
     toc: true
     code-copy: true
-    html-math-method: mathjax
-    css: styles.css
-engine: markdown
+    code-fold: false
 execute:
+  echo: true
+  warning: true
+  error: false
   enabled: false
+engine: markdown

@@ -1,0 +1,47 @@
+# Glossary {.unnumbered}
+
+**Artifact.** A generated output, such as an HTML page, PDF or release archive.
+
+**Bibliography.** Structured records describing sources cited in a publication.
+
+**Cache.** Stored computation results reused under specified conditions.
+
+**Citation key.** A unique identifier connecting a citation to a bibliographic record.
+
+**Client-side computation.** Computation performed in the reader’s browser.
+
+**Commit.** A recorded Git snapshot with associated metadata.
+
+**Cross-reference.** A link to a labeled object such as an equation or figure.
+
+**Deployment.** Making a reviewed publication artifact available at a destination.
+
+**Execution engine.** Software that evaluates executable source code.
+
+**Freeze.** A Quarto mechanism for retaining computational results across project renders.
+
+**Kernel.** A process that executes code for a notebook or computational document.
+
+**Markdown.** Plain-text syntax for structured prose.
+
+**Metadata.** Configuration or descriptive information about a document.
+
+**Relative path.** A path interpreted relative to a specified location.
+
+**Render.** Transform source into an output format, executing code when configured.
+
+**Replication.** A new investigation addressing the same scientific question.
+
+**Reproducibility.** Obtaining computational results using the same inputs, methods and relevant conditions.
+
+**Rollback.** Restoring a previously approved release.
+
+**Semantic markup.** Markup that describes the role of content rather than just its appearance.
+
+**Static hosting.** Serving generated files without requiring a server-side computation for each reader.
+
+**Synthetic data.** Constructed observations used for illustration or testing.
+
+**Version control.** Recording and managing changes to source files over time.
+
+**YAML.** A structured text format used for Quarto configuration.

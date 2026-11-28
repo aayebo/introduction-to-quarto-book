@@ -1,0 +1,15 @@
+/*-- scss:defaults --*/
+$primary: #214e70;
+$body-color: #243447;
+$link-color: #175b86;
+$font-size-base: 1.05rem;
+/*-- scss:rules --*/
+main { line-height: 1.7; }
+main h1, main h2, main h3 { color: #214e70; }
+main figure img { max-width: 100%; height: auto; }
+main figcaption { color: #243447; font-size: .92rem; line-height: 1.45; }
+pre.sourceCode { border: 1px solid #dce2e6; border-radius: 4px; overflow-x: auto; }
+main a:focus-visible { outline: 2px solid #26766a; outline-offset: 3px; }
+@media print { main h1, main h2, main h3 { color: #243447; } }
+
+.quarto-source-example { white-space: pre; overflow-x: auto; padding: 1rem; background: #f5f6f8; border-radius: .25rem; }
