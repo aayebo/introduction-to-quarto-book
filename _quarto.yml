@@ -15,7 +15,7 @@ book:
   title: Introduction to Quarto
   subtitle: A Practical Guide to Reproducible Research, Teaching, and Scientific Publishing
     Using R and Python
-  author: Abraham Ayebo, PhD
+  author: Abraham Ayebo
   chapters:
   - index.qmd
   - part: Foundations of Quarto
