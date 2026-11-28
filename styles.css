@@ -1,0 +1,6 @@
+body { line-height: 1.65; }
+main { max-width: 850px; }
+h1, h2, h3 { color: #18354b; }
+pre { border: 1px solid #dce3e8; border-radius: 6px; }
+details { border: 1px solid #dce3e8; padding: 0.8rem 1rem; border-radius: 6px; margin: 1rem 0; }
+summary { cursor: pointer; font-weight: 600; }

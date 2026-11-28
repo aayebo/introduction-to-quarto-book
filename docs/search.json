@@ -1,0 +1,92 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Introduction to Quarto",
+    "section": "",
+    "text": "Welcome\nWelcome to Introduction to Quarto, a practical guide to creating reproducible documents, websites, and books.\nThis starter edition demonstrates the publishing foundation. It is not the complete manuscript.",
+    "crumbs": [
+      "Welcome"
+    ]
+  },
+  {
+    "objectID": "index.html#what-you-will-learn",
+    "href": "index.html#what-you-will-learn",
+    "title": "Introduction to Quarto",
+    "section": "What you will learn",
+    "text": "What you will learn\n\nOrganize a Quarto project.\nWrite text, equations, and code examples.\nRender and publish an HTML book.\n\n\n\n\n\n\n\nNote\n\n\n\nThis initial edition displays code without executing it. You do not need R or Python to render these sample chapters.",
+    "crumbs": [
+      "Welcome"
+    ]
+  },
+  {
+    "objectID": "01-getting-started.html",
+    "href": "01-getting-started.html",
+    "title": "1  Getting started with Quarto",
+    "section": "",
+    "text": "1.1 Anatomy of a project\nQuarto combines narrative text, mathematical notation, figures, and computational examples in a single publishing system.\nThe _quarto.yml file controls the project settings. Each .qmd file contains a chapter. The docs directory contains the rendered website.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Getting started with Quarto</span>"
+    ]
+  },
+  {
+    "objectID": "01-getting-started.html#your-first-document",
+    "href": "01-getting-started.html#your-first-document",
+    "title": "1  Getting started with Quarto",
+    "section": "1.2 Your first document",
+    "text": "1.2 Your first document\nA Markdown heading begins with a hash symbol. A blank line separates paragraphs.\n# My first document\n\nThis is my first paragraph.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Getting started with Quarto</span>"
+    ]
+  },
+  {
+    "objectID": "01-getting-started.html#guided-practice",
+    "href": "01-getting-started.html#guided-practice",
+    "title": "1  Getting started with Quarto",
+    "section": "1.3 Guided practice",
+    "text": "1.3 Guided practice\nIdentify the file that determines the order of chapters in this book.\n\n\nShow solution\n\nThe book.chapters list in _quarto.yml determines the chapter order.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Getting started with Quarto</span>"
+    ]
+  },
+  {
+    "objectID": "02-writing-content.html",
+    "href": "02-writing-content.html",
+    "title": "2  Writing mathematical and computational content",
+    "section": "",
+    "text": "2.1 Mathematical notation\nThe arithmetic mean of a sample is\n\\[\n\\bar{x}=\\frac{1}{n}\\sum_{i=1}^{n}x_i.\n\\]\nConsider five observations: 4, 6, 8, 10, and 12. Their mean is 8.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Writing mathematical and computational content</span>"
+    ]
+  },
+  {
+    "objectID": "02-writing-content.html#r-example",
+    "href": "02-writing-content.html#r-example",
+    "title": "2  Writing mathematical and computational content",
+    "section": "2.2 R example",
+    "text": "2.2 R example\nx &lt;- c(4, 6, 8, 10, 12)\nmean(x)\nExpected output: 8.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Writing mathematical and computational content</span>"
+    ]
+  },
+  {
+    "objectID": "02-writing-content.html#python-example",
+    "href": "02-writing-content.html#python-example",
+    "title": "2  Writing mathematical and computational content",
+    "section": "2.3 Python example",
+    "text": "2.3 Python example\nfrom statistics import mean\nx = [4, 6, 8, 10, 12]\nprint(mean(x))\nExpected output: 8.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Writing mathematical and computational content</span>"
+    ]
+  },
+  {
+    "objectID": "02-writing-content.html#check-your-understanding",
+    "href": "02-writing-content.html#check-your-understanding",
+    "title": "2  Writing mathematical and computational content",
+    "section": "2.4 Check your understanding",
+    "text": "2.4 Check your understanding\nWhat happens to the mean if every observation increases by 2?\n\n\nShow solution\n\nThe mean also increases by 2, from 8 to 10.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Writing mathematical and computational content</span>"
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+# Welcome {.unnumbered}
+
+Welcome to *Introduction to Quarto*, a practical guide to creating reproducible documents, websites, and books.
+
+This starter edition demonstrates the publishing foundation. It is not the complete manuscript.
+
+## What you will learn
+
+- Organize a Quarto project.
+- Write text, equations, and code examples.
+- Render and publish an HTML book.
+
+::: {.callout-note}
+This initial edition displays code without executing it. You do not need R or Python to render these sample chapters.
+:::

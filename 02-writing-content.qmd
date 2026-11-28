@@ -1,0 +1,41 @@
+# Writing mathematical and computational content
+
+## Mathematical notation
+
+The arithmetic mean of a sample is
+
+$$
+\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i.
+$$
+
+Consider five observations: 4, 6, 8, 10, and 12. Their mean is 8.
+
+## R example
+
+```r
+x <- c(4, 6, 8, 10, 12)
+mean(x)
+```
+
+Expected output: `8`.
+
+## Python example
+
+```python
+from statistics import mean
+x = [4, 6, 8, 10, 12]
+print(mean(x))
+```
+
+Expected output: `8`.
+
+## Check your understanding
+
+What happens to the mean if every observation increases by 2?
+
+<details>
+<summary>Show solution</summary>
+
+The mean also increases by 2, from 8 to 10.
+
+</details>

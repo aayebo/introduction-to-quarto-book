@@ -1,0 +1,28 @@
+# Getting started with Quarto
+
+Quarto combines narrative text, mathematical notation, figures, and computational examples in a single publishing system.
+
+## Anatomy of a project
+
+The `_quarto.yml` file controls the project settings. Each `.qmd` file contains a chapter. The `docs` directory contains the rendered website.
+
+## Your first document
+
+A Markdown heading begins with a hash symbol. A blank line separates paragraphs.
+
+```markdown
+# My first document
+
+This is my first paragraph.
+```
+
+## Guided practice
+
+Identify the file that determines the order of chapters in this book.
+
+<details>
+<summary>Show solution</summary>
+
+The `book.chapters` list in `_quarto.yml` determines the chapter order.
+
+</details>
