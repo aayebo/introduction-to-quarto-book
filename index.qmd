@@ -1,9 +1,11 @@
-# Preface {.unnumbered}
+# Home {.unnumbered}
+
+<!-- landing-page-v1 -->
 
 ::: {.content-visible when-format="html"}
 
 ```{=html}
-<section aria-label="Book cover" style="background:linear-gradient(145deg,#14364b,#102738);color:#fff;padding:clamp(24px,5vw,54px);border-radius:8px;margin:1.5rem 0 2rem;overflow:hidden">
+<style>#title-block-header, h1#home {display:none}</style><section aria-label="Book cover" style="background:linear-gradient(145deg,#14364b,#102738);color:#fff;padding:clamp(24px,5vw,54px);border-radius:8px;margin:1.5rem 0 2rem;overflow:hidden">
 <p style="color:#eac17a;letter-spacing:.13em;text-transform:uppercase;font-size:.8rem;font-weight:600">Computational research &amp; publishing</p>
 <div style="font-size:clamp(2rem,5vw,3.6rem);font-weight:700;line-height:1.12;margin:1rem 0">Introduction to Quarto</div>
 <p style="font-size:1.2rem;line-height:1.5;color:#e0edf0">A Practical Guide to Reproducible Research, Teaching, and Scientific Publishing Using R and Python</p>
@@ -16,37 +18,13 @@
 <rect x="250" y="48" width="140" height="164" rx="9" fill="#f2f6f6" stroke="#eac17a" stroke-width="3"/><text x="320" y="83" fill="#14364b" font-size="21" font-weight="700" text-anchor="middle" font-family="system-ui">Quarto</text><g stroke="#72909b" stroke-width="3" stroke-linecap="round"><path d="M270 100H368M270 110H345M270 120H360"/></g><path d="M270 180V138M270 180H370" stroke="#14364b" fill="none"/><path d="M274 171L295 159L315 165L338 143L365 134" stroke="#087d80" stroke-width="3" fill="none"/><g fill="#c89b4d"><circle cx="295" cy="159" r="4"/><circle cx="338" cy="143" r="4"/><circle cx="365" cy="134" r="4"/></g><text x="320" y="199" font-size="11" fill="#14364b" text-anchor="middle" font-family="system-ui">.qmd</text>
 </svg>
 <p style="font-size:1.35rem;font-weight:600;margin:1rem 0 0;color:#fff">Abraham Ayebo</p>
+<div style="display:flex;flex-wrap:wrap;gap:1rem;margin:1.5rem 0;color:#eac17a;font-weight:600"><span>16 chapters</span><span>8 appendices</span><span>16 interactive labs</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:.75rem"><a href="preface.html" style="background:#087e87;color:white;padding:.7rem 1.1rem;border-radius:5px;text-decoration:none;font-weight:600">Start reading</a><a href="chapters/ch01.html" style="border:1px solid #eac17a;color:#eac17a;padding:.7rem 1.1rem;border-radius:5px;text-decoration:none">Explore chapters</a></div>
 </section>
 ```
 
 :::
 
+## Begin your journey
 
-Reproducible publishing connects the evidence behind a scholarly claim with the document that communicates it. This book introduces Quarto as a practical environment for making that connection explicit, whether the final product is a research report, a classroom presentation, an interactive lesson, or an online textbook.
-
-## Who should read this book?
-
-The intended readers are university students, educators, researchers and authors who want to combine narrative, mathematics and computation. No previous experience with Quarto is assumed. Familiarity with elementary statistics and algebra is helpful for the examples; introductory R and Python guides are provided in Appendices A and B.
-
-## How to use this book
-
-The five parts progress from structured documents to computational reports, scholarly communication, educational publications and professional publishing infrastructure. Readers new to Quarto should begin with Chapters 1–3. Readers interested in research reports can then concentrate on Chapters 4–8; educators can follow Chapters 9–13; authors preparing a public release should study Chapters 14–16. The six capstones in Chapter 16 integrate these pathways.
-
-R and Python implementations are presented sequentially. Unless an activity explicitly requires independent verification in both languages, choose the language appropriate to your project. Displayed code is instructional; executable examples are supplied separately in the source package. Run examples from the directory specified in their instructions and install their documented dependencies.
-
-## Learning and assessment
-
-Each main chapter includes objectives, explanations, practice and an applied project. Supplemental assessments provide additional conceptual, technical and applied tasks. The interactive laboratory supports experimentation in a browser; its static worksheet provides a noninteractive alternative. Instructors can obtain the separate assessment manual and solutions from the instructor resource package. These materials should not be included in a public student release.
-
-## Data, evidence and publication
-
-Health-science examples use synthetic data unless explicitly stated otherwise. They illustrate methods, not evidence about actual clinical effectiveness. Generic titles such as Book 1 and Book 2 represent independent publications. A successful computation or render does not establish scientific validity, accessibility or publication readiness. Review the release checklist in Appendix H before distributing a project.
-
-## About this edition
-
-This is a consolidated manuscript prepared for technical review. The source package includes examples, datasets and verification scripts. Full rendering and deployment acceptance must be completed before treating it as a reviewed publication.
-
-
-## Companion starter files
-
-[Download the introductory companion starter archive](companion-starters.zip). Extract it outside the textbook project and preserve the folder structure. This initial public archive covers selected examples from Chapters 1–3; other companion projects referenced in the text are not yet distributed in the public edition.
+Read the [Preface](preface.qmd) for guidance on using this textbook, or begin with [Chapter 1](chapters/ch01.qmd).

@@ -4,25 +4,35 @@
     "href": "index.html",
     "title": "Introduction to Quarto",
     "section": "",
-    "text": "Preface\nReproducible publishing connects the evidence behind a scholarly claim with the document that communicates it. This book introduces Quarto as a practical environment for making that connection explicit, whether the final product is a research report, a classroom presentation, an interactive lesson, or an online textbook.",
+    "text": "Home",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#begin-your-journey",
+    "href": "index.html#begin-your-journey",
+    "title": "Introduction to Quarto",
+    "section": "Begin your journey",
+    "text": "Begin your journey\nRead the Preface for guidance on using this textbook, or begin with Chapter 1.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "preface.html",
+    "href": "preface.html",
+    "title": "Preface",
+    "section": "",
+    "text": "Who should read this book?\nReproducible publishing connects the evidence behind a scholarly claim with the document that communicates it. This book introduces Quarto as a practical environment for making that connection explicit, whether the final product is a research report, a classroom presentation, an interactive lesson, or an online textbook.\nThe intended readers are university students, educators, researchers and authors who want to combine narrative, mathematics and computation. No previous experience with Quarto is assumed. Familiarity with elementary statistics and algebra is helpful for the examples; introductory R and Python guides are provided in Appendices A and B.",
     "crumbs": [
       "Preface"
     ]
   },
   {
-    "objectID": "index.html#who-should-read-this-book",
-    "href": "index.html#who-should-read-this-book",
-    "title": "Introduction to Quarto",
-    "section": "Who should read this book?",
-    "text": "Who should read this book?\nThe intended readers are university students, educators, researchers and authors who want to combine narrative, mathematics and computation. No previous experience with Quarto is assumed. Familiarity with elementary statistics and algebra is helpful for the examples; introductory R and Python guides are provided in Appendices A and B.",
-    "crumbs": [
-      "Preface"
-    ]
-  },
-  {
-    "objectID": "index.html#how-to-use-this-book",
-    "href": "index.html#how-to-use-this-book",
-    "title": "Introduction to Quarto",
+    "objectID": "preface.html#how-to-use-this-book",
+    "href": "preface.html#how-to-use-this-book",
+    "title": "Preface",
     "section": "How to use this book",
     "text": "How to use this book\nThe five parts progress from structured documents to computational reports, scholarly communication, educational publications and professional publishing infrastructure. Readers new to Quarto should begin with Chapters 1–3. Readers interested in research reports can then concentrate on Chapters 4–8; educators can follow Chapters 9–13; authors preparing a public release should study Chapters 14–16. The six capstones in Chapter 16 integrate these pathways.\nR and Python implementations are presented sequentially. Unless an activity explicitly requires independent verification in both languages, choose the language appropriate to your project. Displayed code is instructional; executable examples are supplied separately in the source package. Run examples from the directory specified in their instructions and install their documented dependencies.",
     "crumbs": [
@@ -30,9 +40,9 @@
     ]
   },
   {
-    "objectID": "index.html#learning-and-assessment",
-    "href": "index.html#learning-and-assessment",
-    "title": "Introduction to Quarto",
+    "objectID": "preface.html#learning-and-assessment",
+    "href": "preface.html#learning-and-assessment",
+    "title": "Preface",
     "section": "Learning and assessment",
     "text": "Learning and assessment\nEach main chapter includes objectives, explanations, practice and an applied project. Supplemental assessments provide additional conceptual, technical and applied tasks. The interactive laboratory supports experimentation in a browser; its static worksheet provides a noninteractive alternative. Instructors can obtain the separate assessment manual and solutions from the instructor resource package. These materials should not be included in a public student release.",
     "crumbs": [
@@ -40,9 +50,9 @@
     ]
   },
   {
-    "objectID": "index.html#data-evidence-and-publication",
-    "href": "index.html#data-evidence-and-publication",
-    "title": "Introduction to Quarto",
+    "objectID": "preface.html#data-evidence-and-publication",
+    "href": "preface.html#data-evidence-and-publication",
+    "title": "Preface",
     "section": "Data, evidence and publication",
     "text": "Data, evidence and publication\nHealth-science examples use synthetic data unless explicitly stated otherwise. They illustrate methods, not evidence about actual clinical effectiveness. Generic titles such as Book 1 and Book 2 represent independent publications. A successful computation or render does not establish scientific validity, accessibility or publication readiness. Review the release checklist in Appendix H before distributing a project.",
     "crumbs": [
@@ -50,9 +60,9 @@
     ]
   },
   {
-    "objectID": "index.html#about-this-edition",
-    "href": "index.html#about-this-edition",
-    "title": "Introduction to Quarto",
+    "objectID": "preface.html#about-this-edition",
+    "href": "preface.html#about-this-edition",
+    "title": "Preface",
     "section": "About this edition",
     "text": "About this edition\nThis is a consolidated manuscript prepared for technical review. The source package includes examples, datasets and verification scripts. Full rendering and deployment acceptance must be completed before treating it as a reviewed publication.",
     "crumbs": [
@@ -60,9 +70,9 @@
     ]
   },
   {
-    "objectID": "index.html#companion-starter-files",
-    "href": "index.html#companion-starter-files",
-    "title": "Introduction to Quarto",
+    "objectID": "preface.html#companion-starter-files",
+    "href": "preface.html#companion-starter-files",
+    "title": "Preface",
     "section": "Companion starter files",
     "text": "Companion starter files\nDownload the introductory companion starter archive. Extract it outside the textbook project and preserve the folder structure. This initial public archive covers selected examples from Chapters 1–3; other companion projects referenced in the text are not yet distributed in the public edition.",
     "crumbs": [

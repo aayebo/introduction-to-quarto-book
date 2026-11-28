@@ -19,6 +19,7 @@ book:
   author: Abraham Ayebo
   chapters:
   - index.qmd
+  - preface.qmd
   - part: Foundations of Quarto
     chapters:
     - chapters/ch01.qmd
