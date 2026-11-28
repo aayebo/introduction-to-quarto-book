@@ -520,3 +520,16 @@ See the student assessment packet in the source package for submission guidance 
 ## Looking ahead
 
 Connect mathematical objects to scholarly sources and cross-references in Chapter 7.
+
+
+<!-- chapter-lab-v1 -->
+
+## Interactive learning lab
+
+Explore the activity below, then explain what changed and why.
+
+```{=html}
+<iframe src="../interactive/chapter-labs/ch06.html" title="Chapter 6 interactive learning lab" width="100%" height="780" loading="lazy" style="border:0;"></iframe>
+```
+
+[Open the activity in its own page](../interactive/chapter-labs/ch06.html).

@@ -305,7 +305,18 @@
     "href": "chapters/ch01.html#looking-ahead",
     "title": "1  Introduction to Quarto and Reproducible Publishing",
     "section": "1.21 Looking ahead",
-    "text": "1.21 Looking ahead\nInstall and verify the tools needed to execute the examples in Chapter 2.\n\n\n\n\nQuarto. n.d. Quarto Documentation. https://quarto.org/docs/.",
+    "text": "1.21 Looking ahead\nInstall and verify the tools needed to execute the examples in Chapter 2.",
+    "crumbs": [
+      "Foundations of Quarto",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction to Quarto and Reproducible Publishing</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch01.html#interactive-learning-lab",
+    "href": "chapters/ch01.html#interactive-learning-lab",
+    "title": "1  Introduction to Quarto and Reproducible Publishing",
+    "section": "1.22 Interactive learning lab",
+    "text": "1.22 Interactive learning lab\nExplore the activity below, then explain what changed and why.\n\nOpen the activity in its own page.\n\n\n\n\nQuarto. n.d. Quarto Documentation. https://quarto.org/docs/.",
     "crumbs": [
       "Foundations of Quarto",
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction to Quarto and Reproducible Publishing</span>"
@@ -620,6 +631,17 @@
     ]
   },
   {
+    "objectID": "chapters/ch02.html#interactive-learning-lab",
+    "href": "chapters/ch02.html#interactive-learning-lab",
+    "title": "2  Installation, Configuration, and Your First Document",
+    "section": "2.29 Interactive learning lab",
+    "text": "2.29 Interactive learning lab\nExplore the activity below, then explain what changed and why.\n\nOpen the activity in its own page.",
+    "crumbs": [
+      "Foundations of Quarto",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Installation, Configuration, and Your First Document</span>"
+    ]
+  },
+  {
     "objectID": "chapters/ch03.html",
     "href": "chapters/ch03.html",
     "title": "3  Markdown, YAML, and Document Structure",
@@ -884,6 +906,17 @@
     ]
   },
   {
+    "objectID": "chapters/ch03.html#interactive-learning-lab",
+    "href": "chapters/ch03.html#interactive-learning-lab",
+    "title": "3  Markdown, YAML, and Document Structure",
+    "section": "3.25 Interactive learning lab",
+    "text": "3.25 Interactive learning lab\nExplore the activity below, then explain what changed and why.\n\nOpen the activity in its own page.",
+    "crumbs": [
+      "Foundations of Quarto",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Markdown, YAML, and Document Structure</span>"
+    ]
+  },
+  {
     "objectID": "chapters/ch04.html",
     "href": "chapters/ch04.html",
     "title": "4  Working with R in Quarto",
@@ -1142,6 +1175,17 @@
     "title": "4  Working with R in Quarto",
     "section": "4.24 Looking ahead",
     "text": "4.24 Looking ahead\nCompare the R workflow with Python in Chapter 5.",
+    "crumbs": [
+      "Computational Documents",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Working with R in Quarto</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch04.html#interactive-learning-lab",
+    "href": "chapters/ch04.html#interactive-learning-lab",
+    "title": "4  Working with R in Quarto",
+    "section": "4.25 Interactive learning lab",
+    "text": "4.25 Interactive learning lab\nExplore the activity below, then explain what changed and why.\n\nOpen the activity in its own page.",
     "crumbs": [
       "Computational Documents",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Working with R in Quarto</span>"
@@ -1423,6 +1467,17 @@
     ]
   },
   {
+    "objectID": "chapters/ch05.html#interactive-learning-lab",
+    "href": "chapters/ch05.html#interactive-learning-lab",
+    "title": "5  Working with Python in Quarto",
+    "section": "5.26 Interactive learning lab",
+    "text": "5.26 Interactive learning lab\nExplore the activity below, then explain what changed and why.\n\nOpen the activity in its own page.",
+    "crumbs": [
+      "Computational Documents",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Working with Python in Quarto</span>"
+    ]
+  },
+  {
     "objectID": "chapters/ch06.html",
     "href": "chapters/ch06.html",
     "title": "6  Mathematics, Equations, Tables, and Figures",
@@ -1698,6 +1753,17 @@
     ]
   },
   {
+    "objectID": "chapters/ch06.html#interactive-learning-lab",
+    "href": "chapters/ch06.html#interactive-learning-lab",
+    "title": "6  Mathematics, Equations, Tables, and Figures",
+    "section": "6.25 Interactive learning lab",
+    "text": "6.25 Interactive learning lab\nExplore the activity below, then explain what changed and why.\n\nOpen the activity in its own page.",
+    "crumbs": [
+      "Computational Documents",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Mathematics, Equations, Tables, and Figures</span>"
+    ]
+  },
+  {
     "objectID": "chapters/ch07.html",
     "href": "chapters/ch07.html",
     "title": "7  Citations, Bibliographies, and Cross-References",
@@ -1955,7 +2021,18 @@
     "href": "chapters/ch07.html#looking-ahead",
     "title": "7  Citations, Bibliographies, and Cross-References",
     "section": "7.23 Looking ahead",
-    "text": "7.23 Looking ahead\nCombine citations and computations into a research manuscript in Chapter 8.\n\n\n\n\nKnuth, Donald E. 1984. “Literate Programming.” The\nComputer Journal 27 (2): 97–111. https://doi.org/10.1093/comjnl/27.2.97.\n\n\nPage, Matthew J., Joanne E. McKenzie, Patrick M.\nBossuyt, et al. 2021. “The PRISMA 2020\nStatement: An Updated Guideline for Reporting Systematic\nReviews.” BMJ 372: n71. https://doi.org/10.1136/bmj.n71.\n\n\nQuarto. n.d. Quarto Documentation. https://quarto.org/docs/.\n\n\nViechtbauer, Wolfgang. 2010. “Conducting Meta-Analyses in\nR with the metafor\nPackage.” Journal of Statistical Software 36 (3): 1–48.\nhttps://doi.org/10.18637/jss.v036.i03.",
+    "text": "7.23 Looking ahead\nCombine citations and computations into a research manuscript in Chapter 8.",
+    "crumbs": [
+      "Academic and Scientific Publishing",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Citations, Bibliographies, and Cross-References</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch07.html#interactive-learning-lab",
+    "href": "chapters/ch07.html#interactive-learning-lab",
+    "title": "7  Citations, Bibliographies, and Cross-References",
+    "section": "7.24 Interactive learning lab",
+    "text": "7.24 Interactive learning lab\nExplore the activity below, then explain what changed and why.\n\nOpen the activity in its own page.\n\n\n\n\nKnuth, Donald E. 1984. “Literate Programming.” The\nComputer Journal 27 (2): 97–111. https://doi.org/10.1093/comjnl/27.2.97.\n\n\nPage, Matthew J., Joanne E. McKenzie, Patrick M.\nBossuyt, et al. 2021. “The PRISMA 2020\nStatement: An Updated Guideline for Reporting Systematic\nReviews.” BMJ 372: n71. https://doi.org/10.1136/bmj.n71.\n\n\nQuarto. n.d. Quarto Documentation. https://quarto.org/docs/.\n\n\nViechtbauer, Wolfgang. 2010. “Conducting Meta-Analyses in\nR with the metafor\nPackage.” Journal of Statistical Software 36 (3): 1–48.\nhttps://doi.org/10.18637/jss.v036.i03.",
     "crumbs": [
       "Academic and Scientific Publishing",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>Citations, Bibliographies, and Cross-References</span>"
@@ -2215,6 +2292,17 @@
     ]
   },
   {
+    "objectID": "chapters/ch08.html#interactive-learning-lab",
+    "href": "chapters/ch08.html#interactive-learning-lab",
+    "title": "8  Reproducible Research Reports and Manuscripts",
+    "section": "8.23 Interactive learning lab",
+    "text": "8.23 Interactive learning lab\nExplore the activity below, then explain what changed and why.\n\nOpen the activity in its own page.",
+    "crumbs": [
+      "Academic and Scientific Publishing",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Reproducible Research Reports and Manuscripts</span>"
+    ]
+  },
+  {
     "objectID": "chapters/ch09.html",
     "href": "chapters/ch09.html",
     "title": "9  Academic Presentations with Reveal.js and Beamer",
@@ -2457,6 +2545,17 @@
     ]
   },
   {
+    "objectID": "chapters/ch09.html#interactive-learning-lab",
+    "href": "chapters/ch09.html#interactive-learning-lab",
+    "title": "9  Academic Presentations with Reveal.js and Beamer",
+    "section": "9.23 Interactive learning lab",
+    "text": "9.23 Interactive learning lab\nExplore the activity below, then explain what changed and why.\n\nOpen the activity in its own page.",
+    "crumbs": [
+      "Academic and Scientific Publishing",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Academic Presentations with Reveal.js and Beamer</span>"
+    ]
+  },
+  {
     "objectID": "chapters/ch10.html",
     "href": "chapters/ch10.html",
     "title": "10  Creating Professional Websites with Quarto",
@@ -2693,6 +2792,17 @@
     "title": "10  Creating Professional Websites with Quarto",
     "section": "10.22 Looking ahead",
     "text": "10.22 Looking ahead\nExtend website navigation and document structure to a multi-chapter book in Chapter 11.",
+    "crumbs": [
+      "Books, Websites, and Teaching Materials",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Creating Professional Websites with Quarto</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch10.html#interactive-learning-lab",
+    "href": "chapters/ch10.html#interactive-learning-lab",
+    "title": "10  Creating Professional Websites with Quarto",
+    "section": "10.23 Interactive learning lab",
+    "text": "10.23 Interactive learning lab\nExplore the activity below, then explain what changed and why.\n\nOpen the activity in its own page.",
     "crumbs": [
       "Books, Websites, and Teaching Materials",
       "<span class='chapter-number'>10</span>  <span class='chapter-title'>Creating Professional Websites with Quarto</span>"
@@ -2957,6 +3067,17 @@
     "title": "11  Writing and Publishing Books with Quarto",
     "section": "11.24 Looking ahead",
     "text": "11.24 Looking ahead\nAdd interactive investigations and static alternatives in Chapter 12.",
+    "crumbs": [
+      "Books, Websites, and Teaching Materials",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Writing and Publishing Books with Quarto</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch11.html#interactive-learning-lab",
+    "href": "chapters/ch11.html#interactive-learning-lab",
+    "title": "11  Writing and Publishing Books with Quarto",
+    "section": "11.25 Interactive learning lab",
+    "text": "11.25 Interactive learning lab\nExplore the activity below, then explain what changed and why.\n\nOpen the activity in its own page.",
     "crumbs": [
       "Books, Websites, and Teaching Materials",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>Writing and Publishing Books with Quarto</span>"
@@ -3238,6 +3359,17 @@
     ]
   },
   {
+    "objectID": "chapters/ch12.html#interactive-learning-lab",
+    "href": "chapters/ch12.html#interactive-learning-lab",
+    "title": "12  Interactive Teaching Materials and Dashboards",
+    "section": "12.26 Interactive learning lab",
+    "text": "12.26 Interactive learning lab\nExplore the activity below, then explain what changed and why.\n\nOpen the activity in its own page.",
+    "crumbs": [
+      "Books, Websites, and Teaching Materials",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Interactive Teaching Materials and Dashboards</span>"
+    ]
+  },
+  {
     "objectID": "chapters/ch13.html",
     "href": "chapters/ch13.html",
     "title": "13  Themes, CSS, Templates, and Extensions",
@@ -3507,6 +3639,17 @@
     "title": "13  Themes, CSS, Templates, and Extensions",
     "section": "13.25 Looking ahead",
     "text": "13.25 Looking ahead\nTrack revisions to content and design using Git in Chapter 14.",
+    "crumbs": [
+      "Advanced Quarto and Online Publishing",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Themes, CSS, Templates, and Extensions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch13.html#interactive-learning-lab",
+    "href": "chapters/ch13.html#interactive-learning-lab",
+    "title": "13  Themes, CSS, Templates, and Extensions",
+    "section": "13.26 Interactive learning lab",
+    "text": "13.26 Interactive learning lab\nExplore the activity below, then explain what changed and why.\n\nOpen the activity in its own page.",
     "crumbs": [
       "Advanced Quarto and Online Publishing",
       "<span class='chapter-number'>13</span>  <span class='chapter-title'>Themes, CSS, Templates, and Extensions</span>"
@@ -3832,6 +3975,17 @@
     ]
   },
   {
+    "objectID": "chapters/ch14.html#interactive-learning-lab",
+    "href": "chapters/ch14.html#interactive-learning-lab",
+    "title": "14  Version Control with Git and GitHub",
+    "section": "14.30 Interactive learning lab",
+    "text": "14.30 Interactive learning lab\nExplore the activity below, then explain what changed and why.\n\nOpen the activity in its own page.",
+    "crumbs": [
+      "Advanced Quarto and Online Publishing",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Version Control with Git and GitHub</span>"
+    ]
+  },
+  {
     "objectID": "chapters/ch15.html",
     "href": "chapters/ch15.html",
     "title": "15  Publishing with GitHub Pages, Quarto Pub, and Cloudflare Pages",
@@ -4013,6 +4167,17 @@
     "title": "15  Publishing with GitHub Pages, Quarto Pub, and Cloudflare Pages",
     "section": "15.17 Looking ahead",
     "text": "15.17 Looking ahead\nIntegrate the publishing workflow into the capstone projects in Chapter 16.",
+    "crumbs": [
+      "Advanced Quarto and Online Publishing",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Publishing with GitHub Pages, Quarto Pub, and Cloudflare Pages</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch15.html#interactive-learning-lab",
+    "href": "chapters/ch15.html#interactive-learning-lab",
+    "title": "15  Publishing with GitHub Pages, Quarto Pub, and Cloudflare Pages",
+    "section": "15.18 Interactive learning lab",
+    "text": "15.18 Interactive learning lab\nExplore the activity below, then explain what changed and why.\n\nOpen the activity in its own page.",
     "crumbs": [
       "Advanced Quarto and Online Publishing",
       "<span class='chapter-number'>15</span>  <span class='chapter-title'>Publishing with GitHub Pages, Quarto Pub, and Cloudflare Pages</span>"
@@ -4233,6 +4398,17 @@
     "title": "16  Capstone Projects and Professional Publishing Workflows",
     "section": "16.20 Looking ahead",
     "text": "16.20 Looking ahead\nUse the appendices as reference guides and Appendix H to evaluate the final release.",
+    "crumbs": [
+      "Advanced Quarto and Online Publishing",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Capstone Projects and Professional Publishing Workflows</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ch16.html#interactive-learning-lab",
+    "href": "chapters/ch16.html#interactive-learning-lab",
+    "title": "16  Capstone Projects and Professional Publishing Workflows",
+    "section": "16.21 Interactive learning lab",
+    "text": "16.21 Interactive learning lab\nExplore the activity below, then explain what changed and why.\n\nOpen the activity in its own page.",
     "crumbs": [
       "Advanced Quarto and Online Publishing",
       "<span class='chapter-number'>16</span>  <span class='chapter-title'>Capstone Projects and Professional Publishing Workflows</span>"

@@ -2,6 +2,7 @@ project:
   type: book
   output-dir: docs
   resources:
+  - interactive/chapter-labs/**
   - interactive/index.html
   - interactive/models.js
   - interactive/worksheet.html

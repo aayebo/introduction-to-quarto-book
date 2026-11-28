@@ -477,3 +477,16 @@ See the student assessment packet in the source package for submission guidance 
 ## Looking ahead
 
 Use these computational methods to produce mathematical equations, tables and figures in Chapter 6.
+
+
+<!-- chapter-lab-v1 -->
+
+## Interactive learning lab
+
+Explore the activity below, then explain what changed and why.
+
+```{=html}
+<iframe src="../interactive/chapter-labs/ch05.html" title="Chapter 5 interactive learning lab" width="100%" height="780" loading="lazy" style="border:0;"></iframe>
+```
+
+[Open the activity in its own page](../interactive/chapter-labs/ch05.html).

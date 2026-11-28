@@ -505,3 +505,16 @@ See the student assessment packet in the source package for submission guidance 
 ## Looking ahead
 
 Use the working environment to explore structured documents in Chapter 3.
+
+
+<!-- chapter-lab-v1 -->
+
+## Interactive learning lab
+
+Explore the activity below, then explain what changed and why.
+
+```{=html}
+<iframe src="../interactive/chapter-labs/ch02.html" title="Chapter 2 interactive learning lab" width="100%" height="780" loading="lazy" style="border:0;"></iframe>
+```
+
+[Open the activity in its own page](../interactive/chapter-labs/ch02.html).
